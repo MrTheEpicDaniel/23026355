@@ -71,4 +71,3 @@ public class PauseState : GameState
     }
     public override void OnLateUpdate() { }
 }
-
