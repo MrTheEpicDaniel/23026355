@@ -3,6 +3,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameState state;
     public static PauseState pauseState;
+ 
     public static GameplayState gameplayState;
     public static bool hasChangedState;
 
@@ -11,7 +12,7 @@ public class GameManager : MonoBehaviour
     {
         pauseState = new PauseState();
         gameplayState = new GameplayState();
-        state = pauseState;
+        state = gameplayState;
         hasChangedState = false;
     }
 
@@ -26,48 +27,4 @@ public class GameManager : MonoBehaviour
 
         if (hasChangedState) { state.OnEnter(); }
     }
-}
-
-public class GameState
-{
-    public virtual void OnEnter() { }
-    public virtual void OnExit() { }
-    public virtual void OnUpdate() { }
-    public virtual void OnLateUpdate() { }
-}
-public class GameplayState : GameState
-{
-    public override void OnEnter()
-    {
-        Time.timeScale = 1.0f;
-        GameManager.hasChangedState = false;
-    }
-    public override void OnExit() { }
-    public override void OnUpdate()
-    {
-        if (Input.GetKeyDown(KeyCode.Return))
-        {
-            GameManager.state = GameManager.pauseState;
-            GameManager.hasChangedState = true;
-        }
-    }
-    public override void OnLateUpdate() { }
-}
-public class PauseState : GameState
-{
-    public override void OnEnter()
-    {
-        Time.timeScale = 0.0f;
-        GameManager.hasChangedState = false;
-    }
-    public override void OnExit() { }
-    public override void OnUpdate()
-    {
-        if (Input.GetKeyDown(KeyCode.Return))
-        {
-            GameManager.state = GameManager.gameplayState;
-            GameManager.hasChangedState = true;
-        }
-    }
-    public override void OnLateUpdate() { }
 }
