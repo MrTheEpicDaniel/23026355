@@ -643,7 +643,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
   m_PrefabInstance: {fileID: 1762682258}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1185125502
+--- !u!114 &1185125510
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -652,10 +652,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1185125494}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b81578db3e050e47aff17a7e136cc72, type: 3}
+  m_Script: {fileID: 11500000, guid: e35843e21c9b54e4792699d117ebe716, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  gameManager: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
   items: []
 --- !u!1001 &1221041499
 PrefabInstance:
@@ -863,7 +862,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1185125502}
+      addedObject: {fileID: 1185125510}
   m_SourcePrefab: {fileID: 100100000, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
 --- !u!1 &1764214107
 GameObject:
