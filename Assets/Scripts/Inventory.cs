@@ -1,13 +1,16 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
+using System.Linq;
 
 public class Inventory : MonoBehaviour
 {
     [SerializeField] private List<string> items = new List<string>();
+    string temp;
     void Start()
     {
-        List<string> pizza = new List<string>();
-        items = 
+        items = new List<string> { "d", "f", "c", "ab", "aa", "b", "e" };
+        items = AlphabeticalBubbleSort(items);
     }
     void Update()
     {
@@ -34,23 +37,66 @@ public class Inventory : MonoBehaviour
     public List<string> getItems() { return items; }
     public void setItems(List<string> items) { this.items = items; }
 
-    public bool AlphabeticalBubbleSort(List<string> str_lst)
+    public List<string> AlphabeticalBubbleSort(List<string> str_lst)
     {
         bool sorted = false;
-        while (!sorted)
+
+        void CompareAndMove(string first_word, string second_word, int i, int j)
         {
-            for (int i = 0; i < str_lst.Count - 1; i++)
+            print("CompareAndMoveCalled");
+            if (first_word[j] == second_word[j])
             {
-                sorted = true;
-                if (str_lst[i][0] > str_lst[i + 1][0])
-                {
-                    sorted = false;
-                    string temp_str = str_lst[i];
-                    str_lst[i] = str_lst[i + 1];
-                    str_lst[i + 1] = temp_str;
-                }
+                print("corrersponding letters are equal");
+            }
+            else if (first_word[j] > second_word[j])
+            {
+                print("first letter is larger than second letter");
+                sorted = false;
+                str_lst[i] = second_word;
+                str_lst[i + 1] = first_word;
+            }
+            else
+            {
+                print("second letter is larger than first letter");
             }
         }
-        return true;
+
+        string first_word;
+        string second_word;
+        int word_length;
+        string temp;
+
+        while (!sorted)
+        {
+            sorted = true;
+            for (int i = 0; i < str_lst.Count - 1; i++)
+            {
+
+                temp = string.Empty;
+                foreach (string word in str_lst)
+                {
+                    temp = temp + word + " ";
+                }
+                print(temp);
+
+                first_word = str_lst[i];
+                second_word = str_lst[i + 1];
+
+                if (first_word.Length < second_word.Length)
+                {
+                    word_length = first_word.Length;
+                }
+                else
+                {
+                    word_length = second_word.Length;
+                }
+                for (int j = 0; j < word_length; j++)
+                {
+                    CompareAndMove(first_word, second_word, i, j);
+                }
+
+            }
+        }
+        return str_lst;
     }
 }
