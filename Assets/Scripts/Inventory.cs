@@ -36,7 +36,15 @@ public class Inventory : MonoBehaviour
     }
     public List<string> getItems() { return items; }
     public void setItems(List<string> items) { this.items = items; }
-
+    public void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        GenericItem item = hit.gameObject.GetComponent<GenericItem>();
+        if (item != null)
+        {
+            items.Add(item.item_name);
+            item.OnCollect();
+        }
+    }
     public List<string> AlphabeticalBubbleSort(List<string> str_lst)
     {
         bool sorted = false;
