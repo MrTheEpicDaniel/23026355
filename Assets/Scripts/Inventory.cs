@@ -5,46 +5,80 @@ using System.Linq;
 
 public class Inventory : MonoBehaviour
 {
-    [SerializeField] private List<string> items = new List<string>();
-    string temp;
+    public Transform WorldItems;
+    [SerializeField] private List<GenericItem> items = new List<GenericItem>();
     void Start()
     {
-        items = new List<string> { "d", "f", "c", "ab", "aa", "b", "e" };
-        items = AlphabeticalBubbleSort(items);
+        //items = new List<string> { "d", "f", "c", "ab", "aa", "b", "e" };
+        //items = AlphabeticalBubbleSort(items);
     }
+
     void Update()
     {
         if (GameManager.state == GameManager.gameplayState)
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1))
-            {
-                AddItemToInventory("GenericItem");
-            }
-            if (Input.GetKeyDown(KeyCode.Alpha2))
-            {
-                RemoveItemFromInventory("GenericItem");
-            }
+            //    if (Input.GetKeyDown(KeyCode.Alpha1))
+            //    {
+            //        AddItemToInventory("GenericItem");
+            //    }
+            //    if (Input.GetKeyDown(KeyCode.Alpha2))
+            //    {
+            //        RemoveItemFromInventory("GenericItem");
+            //    }
         }
     }
+
     public void AddItemToInventory(string itemName)
     {
-        this.items.Add(itemName);
+        //this.items.Add(itemName);
     }
+
+    public void AddItemToInventory(GenericItem item)
+    {
+        items.Add(item);
+        item.OnCollect();
+    }
+
     public void RemoveItemFromInventory(string itemName)
     {
-        this.items.Remove(itemName);
+        //this.items.Remove(itemName);
     }
-    public List<string> getItems() { return items; }
-    public void setItems(List<string> items) { this.items = items; }
+
+    public void RemoveItemFromInventory(GenericItem item)
+    {
+
+    }
+
+    public void RemoveItemFromInventory()
+    {
+        if (items.Count > 0)
+        {
+            GenericItem item = items[0];
+            GameObject itemObject = item.gameObject;
+            items.Remove(item);
+
+            Vector3 position = GetComponent<Transform>().position + GetComponent<Transform>().forward + Vector3.up;
+            Quaternion rotation = Quaternion.Euler(0, 180, 0) * GetComponent<Transform>().rotation;
+
+            GameObject newItem = Instantiate(itemObject, position, rotation, WorldItems);
+            newItem.SetActive(true);
+            Destroy(itemObject);
+        }
+    }
+    public List<GenericItem> getItems() { return items; }
+    public void setItems(List<GenericItem> items) { this.items = items; }
+
     public void OnControllerColliderHit(ControllerColliderHit hit)
     {
         GenericItem item = hit.gameObject.GetComponent<GenericItem>();
         if (item != null)
         {
-            items.Add(item.item_name);
-            item.OnCollect();
+            //items.Add(item.item_name);
+            //item.OnCollect();
+            AddItemToInventory(item);
         }
     }
+
     public List<string> AlphabeticalBubbleSort(List<string> str_lst)
     {
         bool sorted = false;

@@ -27,4 +27,17 @@ public class GameManager : MonoBehaviour
 
         if (hasChangedState) { state.OnEnter(); }
     }
+    public void OnPause()
+    {
+        if (state == pauseState)
+        {
+            state = gameplayState;
+            hasChangedState = true;
+        }
+        else if (state == gameplayState)
+        {
+            state = pauseState;
+            hasChangedState= true;
+        }
+    }
 }
